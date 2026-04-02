@@ -3,6 +3,39 @@ media:
   output: ../../assets
 
 content:
+  - name: homepage
+    label: Homepage hero
+    type: file
+    path: src/content/home/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: slides
+        label: Slides
+        type: object
+        list: true
+        required: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: button
+            label: Button
+            type: object
+            required: true
+            fields:
+              - name: text
+                label: Text
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: true
   - name: blog
     label: Blog posts
     type: collection

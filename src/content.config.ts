@@ -18,4 +18,23 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const home = defineCollection({
+	loader: glob({ base: './src/content/home', pattern: 'index.md' }),
+	schema: ({ image }) =>
+		z.object({
+			slides: z
+				.array(
+					z.object({
+						title: z.string(),
+						image: image(),
+						button: z.object({
+							text: z.string(),
+							href: z.string(),
+						}),
+					}),
+				)
+				.min(1),
+		}),
+});
+
+export const collections = { blog, home };

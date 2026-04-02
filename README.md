@@ -63,7 +63,9 @@ Quick setup:
 2. Sign in with GitHub.
 3. Install the Pages CMS GitHub App for the account/org that owns this repository.
 4. Open this repository in Pages CMS.
-5. Edit the `Blog posts` collection.
+5. Edit:
+   - `Homepage hero` for the home page slider
+   - `Blog posts` for blog entries
 
 How post pages are generated:
 
