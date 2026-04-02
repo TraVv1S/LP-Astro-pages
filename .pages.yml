@@ -1,0 +1,45 @@
+media:
+  input: src/assets
+  output: ../../assets
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated date
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: heroImage
+        label: Hero image
+        type: image
+      - name: body
+        label: Body
+        type: rich-text
+        required: true

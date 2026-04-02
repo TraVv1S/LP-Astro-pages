@@ -53,6 +53,25 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm astro -- --help` | Get help using the Astro CLI                     |
 
+## Pages CMS
+
+This project is configured for [Pages CMS](https://app.pagescms.org/) via the root [`/.pages.yml`](./.pages.yml) file.
+
+Quick setup:
+
+1. Open [app.pagescms.org](https://app.pagescms.org/).
+2. Sign in with GitHub.
+3. Install the Pages CMS GitHub App for the account/org that owns this repository.
+4. Open this repository in Pages CMS.
+5. Edit the `Blog posts` collection.
+
+How post pages are generated:
+
+- new entries are created in `src/content/blog/*.md`,
+- Astro Content Collection loads them from `src/content.config.ts`,
+- routes are generated at `/blog/<slug>/` in `src/pages/blog/[...slug].astro`,
+- draft posts (`draft: true`) are excluded from listing and static page generation.
+
 ## 👀 Want to learn more?
 
 Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
